@@ -1,13 +1,8 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
-
-// One post in the newsfeed: avatar, name, date, post text,
-// an optional image, and the like, comment, and share row.
-// Enhancement 1: the image area uses the Image widget.
-// Enhancement 2: the avatar uses a profile image.
-// Enhancement 3: the like and comment buttons are widgets.
 
 class NewsFeedCard extends StatelessWidget {
   const NewsFeedCard({
@@ -16,16 +11,17 @@ class NewsFeedCard extends StatelessWidget {
     required this.date,
     required this.text,
     required this.likes,
+    required this.isLiked,
     this.imageAsset,
     required this.avatarAsset,
     required this.onLike,
-
   });
 
   final String authorName;
   final String date;
   final String text;
   final int likes;
+  final bool isLiked;
   final String? imageAsset;
   final String avatarAsset;
   final VoidCallback onLike;
@@ -40,17 +36,13 @@ class NewsFeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Avatar, name, and date.
             Row(
               children: [
-                // TODO (Enhancement 2): Use or change the avatar for the
-                // user profile image. Replace the icon below with a
-                // CircleAvatar using an AssetImage or NetworkImage.
                 CircleAvatar(
-                    radius: 20.r,
-                    backgroundColor: AppColors.lightGrey,
-                    backgroundImage: AssetImage(avatarAsset),
-                  ),
+                  radius: 20.r,
+                  backgroundColor: AppColors.lightGrey,
+                  backgroundImage: AssetImage(avatarAsset),
+                ),
                 SizedBox(width: 10.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,14 +63,10 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 10.h),
-            // Post text.
+
             CustomText(text: text),
             SizedBox(height: 10.h),
-            // Post image, shown only when the post has one.
-            // TODO (Enhancement 1): Use a widget for the area of images.
-            // The Image widget shows the image only when imageAsset
-            // is not null. See: Image class, widgets library, Dart API.
-            // If the image file is missing, a grey placeholder shows.
+
             if (imageAsset != null)
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
@@ -101,8 +89,9 @@ class NewsFeedCard extends StatelessWidget {
                   },
                 ),
               ),
+
             SizedBox(height: 10.h),
-            // Likes, comments, and shares.
+
             Row(
               children: [
                 const Icon(
@@ -120,46 +109,51 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
+
             const Divider(),
-            // Like, Comment, and Share buttons.
-            // TODO (Enhancement 3): Change the like and comment icon
-            // buttons into widget-based buttons. They are already
-            // widgets below; style them to match the example output.
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 _ActionButton(
-                  icon: Icons.thumb_up_outlined,
-                  label: 'Like',
+                  icon: isLiked
+                      ? Icons.thumb_up
+                      : Icons.thumb_up_outlined,
+                  label: isLiked ? 'Liked' : 'Like',
+                  color: isLiked
+                      ? AppColors.facebookBlue
+                      : AppColors.grey,
                   onTap: onLike,
                 ),
                 _ActionButton(
                   icon: Icons.comment_outlined,
                   label: 'Comment',
+                  color: AppColors.grey,
                   onTap: () {},
                 ),
                 _ActionButton(
                   icon: Icons.share_outlined,
                   label: 'Share',
+                  color: AppColors.grey,
                   onTap: () {},
                 ),
               ],
             ),
+
             SizedBox(height: 8.h),
-            // Write a comment field.
+
             TextField(
-                decoration: InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Write a comment...',
                 filled: true,
                 fillColor: AppColors.lightGrey,
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: 12.w,
                   vertical: 8.h,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(20.r),
-                borderSide: BorderSide.none,
-                
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20.r),
+                  borderSide: BorderSide.none,
                 ),
               ),
             ),
@@ -170,16 +164,17 @@ class NewsFeedCard extends StatelessWidget {
   }
 }
 
-// A small like, comment, or share button.
 class _ActionButton extends StatelessWidget {
   const _ActionButton({
     required this.icon,
     required this.label,
+    required this.color,
     required this.onTap,
   });
 
   final IconData icon;
   final String label;
+  final Color color;
   final VoidCallback onTap;
 
   @override
@@ -188,9 +183,9 @@ class _ActionButton extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Icon(icon, color: AppColors.grey, size: 20),
+          Icon(icon, color: color, size: 20),
           SizedBox(width: 6.w),
-          CustomText(text: label, color: AppColors.grey),
+          CustomText(text: label, color: color),
         ],
       ),
     );

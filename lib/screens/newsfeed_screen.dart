@@ -1,11 +1,6 @@
+
 import 'package:flutter/material.dart';
 import '../widgets/newsfeed_card.dart';
-
-// The newsfeed: a list of two posts.
-// TODO: Post 1 is YOUR post. Replace 'Your Name' with your own name
-// and write your own post text.
-// TODO: Post 2 is by a CLASSMATE you pick. Replace "Classmate's Name"
-// with their name and write their post text.
 
 class Post {
   Post({
@@ -15,6 +10,7 @@ class Post {
     required this.likes,
     this.imageAsset,
     required this.avatarAsset,
+    this.isLiked = false,
   });
 
   final String authorName;
@@ -23,6 +19,7 @@ class Post {
   int likes;
   final String avatarAsset;
   final String? imageAsset;
+  bool isLiked;
 }
 
 class NewsFeedScreen extends StatefulWidget {
@@ -34,6 +31,7 @@ class NewsFeedScreen extends StatefulWidget {
 
 class _NewsFeedScreenState extends State<NewsFeedScreen> {
   final List<Post> _posts = [
+    // Original post
     Post(
       authorName: 'Riane Cheska',
       date: 'November 30',
@@ -42,22 +40,99 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       avatarAsset: 'assets/images/profile.png',
       imageAsset: null,
     ),
+
+    // Original classmate post
     Post(
-      authorName: "Justin",
+      authorName: 'Justin',
       date: 'December 2',
       text: 'What a beautiful place!',
       likes: 200,
       avatarAsset: 'assets/images/profile_1.png',
-      // TODO: Add an image file named post_image.png to assets/images/,
-      // or change this path to your own image. If the file is missing,
-      // the card shows a grey placeholder instead of crashing.
       imageAsset: 'assets/images/post_image.png',
+    ),
+
+    Post(
+      authorName: 'Sophia',
+      date: 'December 1',
+      text: 'Enjoying this beautiful day!',
+      likes: 120,
+      avatarAsset: 'assets/images/profile_sophia.png',
+      imageAsset: null,
+    ),
+
+    Post(
+      authorName: 'Daniel',
+      date: 'November 29',
+      text: 'Keep going and never give up!',
+      likes: 85,
+      avatarAsset: 'assets/images/profile_daniel.jpg',
+      imageAsset: null,
+    ),
+
+    Post(
+      authorName: 'Ashley',
+      date: 'November 28',
+      text: 'My little cutie pie!',
+      likes: 150,
+      avatarAsset: 'assets/images/profile_ashley.jpg',
+      imageAsset: 'assets/images/post_ashley.jpg',
+    ),
+
+    Post(
+      authorName: 'Michael',
+      date: 'November 27',
+      text: 'Have a wonderful day, everyone!',
+      likes: 95,
+      avatarAsset: 'assets/images/profile_michael.jpg',
+      imageAsset: null,
+    ),
+
+    Post(
+      authorName: 'Emily',
+      date: 'November 26',
+      text: 'Who wants to join me for a hike this weekend?',
+      likes: 180,
+      avatarAsset: 'assets/images/profile_emily.png',
+      imageAsset: null,
+    ),
+
+    Post(
+      authorName: 'Kevin',
+      date: 'November 25',
+      text: 'Lets ride everyone!',
+      likes: 450,
+      avatarAsset: 'assets/images/profile_kevin.jpg',
+      imageAsset: 'assets/images/post_kevin.jpg',
+    ),
+
+    Post(
+      authorName: 'Isabella',
+      date: 'November 24',
+      text: 'Stay positive and keep smiling!',
+      likes: 210,
+      avatarAsset: 'assets/images/profile_isabella.jpg',
+      imageAsset: null,
+    ),
+
+    Post(
+      authorName: 'Matthew',
+      date: 'November 23',
+      text: 'Another day, another opportunity!',
+      likes: 110,
+      avatarAsset: 'assets/images/profile_matthew.jpg',
+      imageAsset: null,
     ),
   ];
 
   void _likePost(int index) {
     setState(() {
-      _posts[index].likes += 1;
+      if (_posts[index].isLiked) {
+        _posts[index].likes--;
+        _posts[index].isLiked = false;
+      } else {
+        _posts[index].likes++;
+        _posts[index].isLiked = true;
+      }
     });
   }
 
@@ -67,11 +142,13 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
+
         return NewsFeedCard(
           authorName: post.authorName,
           date: post.date,
           text: post.text,
           likes: post.likes,
+          isLiked: post.isLiked,
           imageAsset: post.imageAsset,
           avatarAsset: post.avatarAsset,
           onLike: () => _likePost(index),
