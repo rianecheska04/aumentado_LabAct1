@@ -1,19 +1,33 @@
 # Uplotech
 
-## Lab Activity 1A: Discussion
+## Project Description
+Uplotech is a simple social media application developed using Flutter. It allows users to view posts, interact through likes, receive notifications, and manage their profiles.
 
-I used `Image.asset()` to display the picture in a post. I also made it optional using `if (imageAsset != null)`, so if a post has a picture, it will show. If it doesn't have one, the picture won't appear. This way, the same newsfeed card can be used for posts with or without images.
+## Features
+- **News Feed** – Displays posts from different users.
+- **Like Button** – Allows users to like and unlike posts.
+- **Notifications** – Displays 20 sample notifications.
+- **Profile Screen** – Shows the user's profile information and cover photo.
+- **Follow Button** – Allows users to follow and unfollow a profile.
+- **Message Button** – Displays a Message button on the profile.
+- **Posts Tab** – Displays the user's posts.
+- **About Tab** – Shows personal information.
+- **Photos Tab** – Displays photos in a grid layout.
+- **Image Handling** – Supports asset images, network images, and fallback images.
 
-## Lab Activity 2A: Discussion
+## Technologies Used
+- Flutter
+- Dart
+- Visual Studio Code
 
-### 1. How did you manage the posts and notifications efficiently?
+## Project Structure
+- `lib/screens/` – Contains the application's screens.
+- `lib/widgets/` – Contains reusable UI components.
+- `assets/images/` – Contains image assets used in the application.
 
-I used `ListView.builder()` to display multiple posts and notifications. For the newsfeed, I created a list of 10 posts with different names, dates, descriptions, likes, and images. For the notification screen, I created a list of 20 notifications. This makes the content easier to organize and display in a scrollable list.
+## Reflection
+Through this activity, I learned how to create and customize a profile screen, reuse widgets, display images, and organize Flutter application files. I also improved my understanding of layouts, tabs, buttons, and GridView.
 
-### 2. How did you implement the enhancements?
-
-I added several enhancements to the application. I changed the application name to Uplotech and updated the color palette using the Sunset Glow theme. I also made the AppBar title change depending on the selected screen. I added a Profile tab to the bottom navigation bar and created a profile screen. The newsfeed also supports different profile pictures and optional post images. I also connected each notification to the corresponding user's profile picture to make the notification screen more personalized.
-
-### 3. What challenges did you encounter and how did you solve them?
-
-One challenge was organizing multiple posts and notifications without creating each widget manually. I solved this by using `ListView.builder()` to generate the items from a list of data. I also had to make sure the correct screen appeared when selecting an item from the bottom navigation bar. I solved this by updating the selected index and displaying the corresponding screen.
+## Developer
+**Name:** Riane Cheska F. Aumentado  
+**Section:** INF243

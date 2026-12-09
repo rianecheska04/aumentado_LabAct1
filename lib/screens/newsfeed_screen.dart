@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class Post {
   Post({
